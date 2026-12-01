@@ -205,8 +205,7 @@ with st.sidebar:
         "meta-llama/llama-4-scout-17b-16e-instruct",
     ]
     openrouter_models = [
-    "openrouter/free"
-        
+        "openrouter/free"
     ]
 
     if is_groq_key:
@@ -253,12 +252,12 @@ st.markdown("""
 # ── UPLOAD STAGE ─────────────────────────────────────────────────────────────
 if not st.session_state.processing_done:
 
-    st.markdown("### 📤 Upload a PDF Document")
-    st.write("Upload any PDF report, whitepaper, or business document. The agent extracts factual claims and verifies each one against live web evidence.")
+    st.markdown("### 📤 Upload a Document or Image")
+    st.write("Upload any PDF report, whitepaper, business document, or image (JPG/PNG). The agent extracts factual claims and verifies each one against live web evidence.")
 
     uploaded_file = st.file_uploader(
-        "Choose a PDF file",
-        type="pdf",
+        "Choose a PDF or Image file",
+        type=["pdf", "png", "jpg", "jpeg"],
         help="Max file size: 20 MB."
     )
 
@@ -274,12 +273,12 @@ if not st.session_state.processing_done:
                 s2 = prog.empty()
                 s3 = prog.empty()
 
-                # ── Step 1: Extract PDF Text ──
-                s1.info("⏳ **Step 1:** Extracting text from PDF…")
+                # ── Step 1: Extract Text ──
+                s1.info("⏳ **Step 1:** Extracting text…")
                 try:
                     extracted_text = extract_text(uploaded_file)
                     st.session_state.extracted_text = extracted_text
-                    s1.success(f"✅ **Step 1:** PDF text extracted ({len(extracted_text):,} characters).")
+                    s1.success(f"✅ **Step 1:** Text extracted ({len(extracted_text):,} characters).")
                 except Exception as e:
                     s1.error(f"❌ **Step 1 Failed:** {str(e)}")
                     st.stop()
