@@ -6,7 +6,7 @@ import onnxruntime as ort
 import streamlit as st
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-MODEL_PATH = os.path.join(BASE_DIR, "cnn_ocr_model.onnx")
+MODEL_PATH = os.path.join(BASE_DIR, "cnn_ocr_v2.onnx")
 LABELS_PATH = os.path.join(BASE_DIR, "class_labels.json")
 
 @st.cache_resource
